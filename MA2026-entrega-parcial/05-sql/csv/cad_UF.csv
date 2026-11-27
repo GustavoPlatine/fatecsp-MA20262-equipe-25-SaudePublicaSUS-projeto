@@ -1,0 +1,28 @@
+UF;Sigla;Regiao;Chave_UF
+Rondônia;RO;Norte;RONDÔNIA
+Acre;AC;Norte;ACRE
+Amazonas;AM;Norte;AMAZONAS
+Roraima;RR;Norte;RORAIMA
+Pará;PA;Norte;PARÁ
+Amapá;AP;Norte;AMAPÁ
+Tocantins;TO;Norte;TOCANTINS
+Maranhão;MA;Nordeste;MARANHÃO
+Piauí;PI;Nordeste;PIAUÍ
+Ceará;CE;Nordeste;CEARÁ
+Rio Grande do Norte;RN;Nordeste;RIO GRANDE DO NORTE
+Paraíba;PB;Nordeste;PARAÍBA
+Pernambuco;PE;Nordeste;PERNAMBUCO
+Alagoas;AL;Nordeste;ALAGOAS
+Sergipe;SE;Nordeste;SERGIPE
+Bahia;BA;Nordeste;BAHIA
+Minas Gerais;MG;Sudeste;MINAS GERAIS
+Espírito Santo;ES;Sudeste;ESPÍRITO SANTO
+Rio de Janeiro;RJ;Sudeste;RIO DE JANEIRO
+São Paulo;SP;Sudeste;SÃO PAULO
+Paraná;PR;Sul;PARANÁ
+Santa Catarina;SC;Sul;SANTA CATARINA
+Rio Grande do Sul;RS;Sul;RIO GRANDE DO SUL
+Mato Grosso do Sul;MS;Centro-Oeste;MATO GROSSO DO SUL
+Mato Grosso;MT;Centro-Oeste;MATO GROSSO
+Goiás;GO;Centro-Oeste;GOIÁS
+Distrito Federal;DF;Centro-Oeste;DISTRITO FEDERAL

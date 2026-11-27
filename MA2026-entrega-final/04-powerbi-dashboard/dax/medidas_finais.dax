@@ -1,0 +1,34 @@
+// medidas_finais.dax – Saúde Pública SUS – Power BI
+// Todas as medidas ficam na tabela _Medidas.
+// Separador de argumentos: vírgula (padrão do Power BI e da documentação DAX).
+
+// ---------- Somas (fato_internacao, fonte SIH/SUS) ----------
+Internações = SUM(fato_internacao[internacoes])
+
+Valor Total = SUM(fato_internacao[valor_total])
+// Formato: Moeda, 2 casas
+
+Óbitos Hospitalares = SUM(fato_internacao[obitos])
+
+// ---------- Razões: sempre soma ÷ soma (UF maior pesa mais) ----------
+Custo Médio por Internação = DIVIDE([Valor Total], [Internações])
+// Formato: Moeda, 2 casas
+
+Taxa de Mortalidade = DIVIDE([Óbitos Hospitalares], [Internações])
+// Formato: Porcentagem, 2 casas. Brasil = 4,24% (igual à linha TOTAL do DATASUS)
+
+Média de Permanência = DIVIDE(SUM(fato_internacao[dias_permanencia]), [Internações])
+// Formato: Número decimal, 1 casa. Brasil = 4,9 dias
+
+// ---------- Óbitos por causa (fato_obito_causa, fonte SIM) ----------
+Óbitos por Causa = SUM(fato_obito_causa[obitos])
+// Soma simples: usar em visuais filtrados por UM nível da CID (ex.: só Capítulo)
+
+Óbitos Registrados (SIM) = CALCULATE([Óbitos por Causa], dim_causa[nivel] = "Capítulo")
+// Total sem dupla contagem: um capítulo já inclui seus grupos e subgrupos. Brasil = 912.010
+
+% Óbitos em Internação SUS = DIVIDE([Óbitos Hospitalares], [Óbitos Registrados (SIM)])
+// Cruzamento SIH x SIM (equivale à consulta C4). Brasil = 45,25%. Leitura indicativa.
+
+% do Total de Óbitos = DIVIDE([Óbitos por Causa], CALCULATE([Óbitos Registrados (SIM)], ALL(dim_causa)))
+// Peso de cada causa no total de óbitos (equivale à coluna perc_do_total da consulta C5)
